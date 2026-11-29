@@ -8,8 +8,9 @@ Once installed, ask Claude to improve a draft prompt or create a reusable prompt
 
 To install in Claude Code:
 
-```
-/plugin install mi-lo-prompt-optimiser --marketplace michaelockett-online/mi-lo-prompt-optimiser
+```text
+claude plugin marketplace add michaelockett-online/mi-lo-prompt-optimiser
+claude plugin install mi-lo-prompt-optimiser@mi-lo
 ```
 
 For other ways to install from the public GitHub marketplace in Claude, see the [repository README](https://github.com/michaelockett-online/mi-lo-prompt-optimiser#install-in-claude).
