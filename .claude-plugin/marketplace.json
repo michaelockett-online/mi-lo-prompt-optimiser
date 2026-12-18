@@ -1,5 +1,6 @@
 {
   "name": "mi-lo",
+  "version": "0.2.0",
   "description": "MI.LO prompt tools by Michael Lockett",
   "owner": {
     "name": "Michael Lockett"
