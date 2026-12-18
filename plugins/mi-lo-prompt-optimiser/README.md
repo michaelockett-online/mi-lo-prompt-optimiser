@@ -1,6 +1,6 @@
 # MI.LO Prompt Optimiser
 
-MI.LO designs, improves and reviews prompts for AI models, agents and repeated workflows. It includes one skill and a detailed operating reference. It does not need an account, connector or external service.
+MI.LO designs, improves and reviews prompts for AI models, agents and repeated workflows. It includes two skills and a detailed operating reference. It does not need an account, connector or external service.
 
 ## Use in Claude
 

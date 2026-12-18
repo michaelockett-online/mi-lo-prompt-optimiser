@@ -1,7 +1,7 @@
 {
   "name": "mi-lo-prompt-optimiser",
   "displayName": "MI.LO Prompt Optimiser",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "MI.LO improves and designs prompts for AI models, agents and workflows.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
