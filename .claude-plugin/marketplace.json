@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "mi-lo-prompt-optimiser",
+      "name": "mi-lo",
       "source": "./plugins/mi-lo-prompt-optimiser",
       "description": "Design and improve prompts for AI models, agents and workflows."
     }
