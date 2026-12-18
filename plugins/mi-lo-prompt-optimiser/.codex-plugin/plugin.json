@@ -23,8 +23,6 @@
       "Design and improve AI prompts",
       "Review agent prompts"
     ],
-    "logo": "./.claude-plugin/icon.png",
-    "composerIcon": "./.claude-plugin/icon.png",
     "defaultPrompt": [
       "Improve this prompt while keeping every requirement.",
       "Turn my idea into a clear, reusable AI prompt.",
