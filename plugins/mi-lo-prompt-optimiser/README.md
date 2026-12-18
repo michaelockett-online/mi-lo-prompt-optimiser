@@ -1,6 +1,6 @@
 # MI.LO Prompt Optimiser
 
-MI.LO designs, improves and reviews prompts for AI models, agents and repeated workflows. It includes one skill and a detailed operating reference. It does not need an account, connector or external service.
+MI.LO designs, improves and reviews prompts for AI models, agents and repeated workflows. It includes two skills and a detailed operating reference. It does not need an account, connector or external service.
 
 ## Use in Claude
 
@@ -15,4 +15,4 @@ claude plugin install mi-lo-prompt-optimiser@mi-lo
 
 For other ways to install from the public GitHub marketplace in Claude, see the [repository README](https://github.com/michaelockett-online/mi-lo-prompt-optimiser#install-in-claude).
 
-The prompt text and documentation are licensed under Creative Commons Attribution 4.0 International. See [LICENSE](LICENSE).
+The prompt text and documentation are licensed under Creative Commons Attribution 4.0 International. See [LICENSE.md](LICENSE.md).

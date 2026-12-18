@@ -1,6 +1,6 @@
 {
   "name": "mi-lo-prompt-optimiser",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "MI.LO improves and designs prompts for AI models, agents and workflows.",
   "author": {
     "name": "Michael Lockett"
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "MI.LO Prompt Optimiser",
     "shortDescription": "Improve prompts for AI tasks",
-    "longDescription": "MI.LO designs and improves prompts for models, agents and repeated workflows. It preserves user requirements, checks tool and permission boundaries and adds evaluation guidance when it matters.",
+    "longDescription": "MI.LO designs and improves prompts for models, agents and repeated workflows. It preserves user requirements, checks tool and permission boundaries and adds evaluation guidance when it matters. It includes the MI.LO prompt optimisation method, dated Grok and Claude model adapters and a snippet library for progress updates, status-report checks, payment safeguards and act-or-advise defaults.",
     "developerName": "Michael Lockett",
     "category": "Productivity",
     "capabilities": [
