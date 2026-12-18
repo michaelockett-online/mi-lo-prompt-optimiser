@@ -15,4 +15,4 @@ claude plugin install mi-lo-prompt-optimiser@mi-lo
 
 For other ways to install from the public GitHub marketplace in Claude, see the [repository README](https://github.com/michaelockett-online/mi-lo-prompt-optimiser#install-in-claude).
 
-The prompt text and documentation are licensed under Creative Commons Attribution 4.0 International. See [LICENSE](LICENSE).
+The prompt text and documentation are licensed under Creative Commons Attribution 4.0 International. See [LICENSE.md](LICENSE.md).

@@ -6,7 +6,7 @@ All notable changes to MI.LO Prompt Optimiser are listed here.
 
 ### Changed
 
-- Version raised to 0.2.0 in the Claude manifest (`.claude-plugin/plugin.json`) and the Codex manifest (`plugins/mi-lo-prompt-optimiser/.codex-plugin/plugin.json`). The repository keeps its marketplace layout for Codex and Claude.
+- Version raised to 0.2.0 in the Claude manifest (`plugins/mi-lo-prompt-optimiser/.claude-plugin/plugin.json`), the Claude marketplace and the Codex manifest (`plugins/mi-lo-prompt-optimiser/.codex-plugin/plugin.json`). The Claude plugin moved from the repository root into `plugins/mi-lo-prompt-optimiser`, so that folder is a self-contained plugin for both Claude and Codex. The root Claude manifest and icon were removed, the Claude marketplace now points to that folder, the folder's `LICENSE` became `LICENSE.md` and the Claude manifest icon points to `assets/mi-lo-icon.png`, the only icon in the folder.
 - The Codex manifest long description adds one sentence naming the model adapters and the snippet library.
 - Skill mi-lo-prompt-optimiser updated (operating specification version 2026-12-13, checked against Grok and Claude guidance on 13 December 2026):
   - new Precedence section and a version line;

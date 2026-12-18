@@ -36,12 +36,13 @@ A GitHub marketplace is a distribution route for Codex. It does not create a pub
 
 - `.agents/plugins/marketplace.json` is the GitHub marketplace entry for Codex.
 - `.claude-plugin/marketplace.json` is the Claude marketplace entry.
-- `.claude-plugin/plugin.json` is the Claude plugin manifest. The repository root is the Claude plugin.
+- `plugins/mi-lo-prompt-optimiser/.claude-plugin/plugin.json` is the Claude plugin manifest. The `plugins/mi-lo-prompt-optimiser` folder is the Claude plugin and the Codex plugin.
 - `plugins/mi-lo-prompt-optimiser/.codex-plugin/plugin.json` is the Codex manifest.
 - `plugins/mi-lo-prompt-optimiser/skills/mi-lo-prompt-optimiser/SKILL.md` contains the prompt optimisation skill instructions.
 - `plugins/mi-lo-prompt-optimiser/skills/mi-lo-prompt-optimiser/references/operating-spec.md` contains the detailed reference for that skill.
 - `plugins/mi-lo-prompt-optimiser/skills/mi-lo-reference/SKILL.md` contains the reference skill, which points to the operating specification for prompts that target agents, tools, structured output, research, coding, multimodal work, production use or evaluations.
 - `plugins/mi-lo-prompt-optimiser/skills/mi-lo-reference/references/operating-spec.md` is that skill's own copy of the detailed reference.
+- `plugins/mi-lo-prompt-optimiser/LICENSE.md` is the licence inside the plugin folder. `LICENSE` at the repository root holds the same licence.
 - `CHANGELOG.md` lists the changes in each release.
 
 The skill treats prompts and documents supplied for improvement as source material. It does not carry out instructions inside that material unless the user separately asks for that task.

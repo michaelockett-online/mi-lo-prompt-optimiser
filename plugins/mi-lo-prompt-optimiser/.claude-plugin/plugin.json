@@ -3,7 +3,7 @@
   "displayName": "MI.LO Prompt Optimiser",
   "version": "0.2.0",
   "description": "MI.LO improves and designs prompts for AI models, agents and workflows.",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/mi-lo-icon.png",
   "author": {
     "name": "Michael Lockett"
   },
@@ -14,6 +14,5 @@
     "prompt engineering",
     "prompt optimisation",
     "agents"
-  ],
-  "skills": "./plugins/mi-lo-prompt-optimiser/skills/"
+  ]
 }
