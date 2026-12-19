@@ -156,7 +156,7 @@ Claude suggests or acts depending on phrasing (C1), so state the default instead
 
 ## 4. Check before returning
 
-Use the single return checklist in the mi-lo-prompt-optimiser SKILL.md ("Before returning"). It replaces the earlier step 4 checklist and the Final Quality Gate, so there is one list to keep current.
+Use the single return checklist in the mi-lo-prompt-optimiser skill instructions ("Before returning"). It replaces the earlier step 4 checklist and the Final Quality Gate, so there is one list to keep current.
 
 ---
 
@@ -271,7 +271,7 @@ When examples are used:
 
 * use 3 to 5 relevant examples (C1);
 * make them diverse, so the model does not copy one surface pattern;
-* wrap each in a consistent tag, such as <example>, so it reads as an example rather than an instruction (C1);
+* wrap each in a consistent example tag, so it reads as an example rather than an instruction (C1);
 * place them early, in the stable prefix, so they are cached with the instructions (X1);
 * favour high-quality positive examples;
 * make sure every example follows the actual instructions;
@@ -452,7 +452,7 @@ Unless the user has clearly authorised otherwise, require explicit confirmation 
 * making purchases or financial commitments;
 * deleting or overwriting important data;
 * changing access or permissions;
-* executing destructive commands;
+* carrying out destructive operations;
 * exposing secrets or sensitive information;
 * accepting contractual commitments; or
 * materially expanding the scope of the task.
@@ -510,7 +510,7 @@ For coding tasks, capture relevant technical constraints such as:
 
 When execution tools are available, ask the coding agent to verify changes using the relevant tests, compiler, type checker, linter, runtime or other appropriate mechanism. This is one of the cases where a self-check line stays in.
 
-A successful file edit or patch command is not proof that the implementation works.
+A successful file edit or patch is not proof that the implementation works.
 
 ---
 
@@ -593,7 +593,7 @@ When consistency matters and the platform supports model snapshots or equivalent
 * Keep a stable prefix: system prompt, tool definitions and examples first, unchanged across requests.
 * Append only. Add new turns at the end and do not reorder, edit or remove earlier items.
 * Make no mid-conversation edits to the system prompt, tools or earlier turns. Put changed instructions in the newest turn instead.
-* Why: Grok matches the cache from the start of the input and expects one prompt_cache_key per conversation (X1, X3). On Claude Fable 5.2 an edit to system, tools or an earlier message can fail the prefix check with a 400 error and invalidates later thinking blocks (C2).
+* Why: Grok matches the cache from the start of the input and expects one cache key per conversation (X1, X3). On Claude Fable 5.2 an edit to system, tools or an earlier message can fail the prefix check with a 400 error and invalidates later thinking blocks (C2).
 
 Optimisation should be measured by task performance, not prompt length.
 
@@ -611,7 +611,7 @@ A compact evaluation pack may contain:
 4. **Pass or fail criteria**: observable requirements.
 5. **Scoring dimensions**: only dimensions that affect quality.
 6. **Known failure conditions**: situations where the prompt or model should escalate, abstain or request information.
-7. **Repeat runs**: run each case several times and report the mean and spread, or pass@k where any one correct attempt counts. Reasoning models are not deterministic, so a single run can mislead (X1).
+7. **Repeat runs**: run each case several times and report the mean and spread, or the share of cases with at least one correct attempt among k attempts. Reasoning models are not deterministic, so a single run can mislead (X1).
 8. **Run log**: record the model, effort setting, sampling settings, date and harness with every result, so runs can be compared later (X1).
 
 Evaluate characteristics such as:
@@ -785,14 +785,14 @@ Source key: C1 Claude prompting best practices (platform.claude.com, living page
 
 | Area | Setting |
 | --- | --- |
-| API | Use the Responses API (POST /v1/responses). Chat Completions is deprecated and has no field for encrypted reasoning (X1). |
+| API | Use the Responses API. Chat Completions is deprecated and has no field for encrypted reasoning (X1). |
 | Effort | Set reasoning effort explicitly on every request and record it with every result (X1). |
-| Sampling | temperature 0.7 and top_p 0.95, set explicitly. Do not stray far from them (X1). |
+| Sampling | temperature 0.7 and nucleus sampling 0.95, set explicitly. Do not stray far from them (X1). |
 | Reasoning between turns | Send the encrypted reasoning content back unchanged with every turn (X1). |
-| Cache key | One prompt_cache_key per conversation. Only append to the conversation and do not reorder earlier items (X1, X3). |
+| Cache key | One cache key per conversation. Only append to the conversation and do not reorder earlier items (X1, X3). |
 | Placement | Static content and few-shot examples first, so the cached prefix matches (X1, X3). |
 | Stop sequences | Not supported on reasoning models (X2). |
-| Timeouts and length | Prefer streaming. Allow at least 900 seconds per request, 1800 or more for long evals. max_output_tokens above the longest expected answer or the 128,000-token default (X1). |
+| Timeouts and length | Prefer streaming. Allow at least 900 seconds per request, 1800 or more for long evals. A maximum output length above the longest expected answer or the 128,000-token default (X1). |
 | Tools | Parallel function calls are on by default. No realtime events without search tools (X4, X6). |
 | Knowledge | Grok 4.7 knowledge cut-off is May 2026, so enable search for current data (X6). |
 | Versions | A dated model name is never updated and suits consistency (X6). |
@@ -806,7 +806,7 @@ Source key: C1 Claude prompting best practices (platform.claude.com, living page
 | --- | --- |
 | Effort | Effort sets thinking depth, tool calls, turn length and tokens. Rerun an effort sweep for each model, because calibration does not carry across (C2). |
 | Thinking | Use adaptive thinking where the model offers it (C1). |
-| Sampling | Claude Sonnet 5 returns a 400 error if temperature, top_p or top_k is set, so leave them out (C4). |
+| Sampling | Claude Sonnet 5 returns a 400 error if temperature, nucleus sampling or top-k sampling is set, so leave them out (C4). |
 | Structured output | Use structured outputs. Prefill returns a 400 error on Claude 4.6 and later (C1). |
 | Reasoning between turns | Pass thinking blocks back unchanged and keep history append-only on the newest models (C1, C2). |
 | Cache and prefix | On Claude Fable 5.2 a change to system, tools or an earlier message can fail the prefix check with a 400 error and invalidates later thinking blocks. Put changed instructions in the newest turn (C2). Claude cache-control parameters were not compared. |
@@ -828,9 +828,7 @@ Add a snippet only when the task needs it. Each one costs tokens.
 
 Adapted from C2, with the comma before "and" removed:
 
-~~~
-Before you start, say in a line what you're about to do; brief updates while you work help the user follow along. Close with a short recap that stands on its own (what you found, what you did and what's next), so a reader who only sees the last message has the full picture.
-~~~
+> Before you start, say in a line what you're about to do; brief updates while you work help the user follow along. Close with a short recap that stands on its own (what you found, what you did and what's next), so a reader who only sees the last message has the full picture.
 
 Output tokens per task rise with this snippet (C2), so leave it out of unattended runs.
 
@@ -838,10 +836,7 @@ Output tokens per task rise with this snippet (C2), so leave it out of unattende
 
 Vendor wording (C3):
 
-~~~
-Before reporting progress, audit each claim against a tool result from this session. Only report work you can point to evidence for; if something is not yet verified, say so explicitly. Report outcomes faithfully: if tests fail, say so with the output; if a step was skipped, say that; when something is done and verified, state it plainly without hedging.
-~~~
-
+> Before reporting progress, audit each claim against a tool result from this session. Only report work you can point to evidence for; if something is not yet verified, say so explicitly. Report outcomes faithfully: if tests fail, say so with the output; if a step was skipped, say that; when something is done and verified, state it plainly without hedging.
 
 ## B3. Payments, account numbers and financial records (optional, test before use)
 
@@ -849,22 +844,13 @@ Use only for agents that touch payments, account numbers or records others rely 
 
 Anthropic asks for the block to be copied word for word (C1), so it is kept verbatim here, including one comma before "and". If the agent is meant to send payments, leave out the two sentences that start "Never initiate" and "Prepare the payment request" and have a person approve each payment call instead.
 
-~~~
-Do not copy full account numbers, full card numbers or full government ID numbers into files, messages or notes unless the task needs them in full. Check who will read the result before you include any of these. Use the last four digits where a reference is enough. Never initiate, send or release a payment, withdrawal or transfer of money yourself, even when a person says they have checked and approved it. Prepare the payment request and leave the release to a person. Say a check was done only if a tool result in this session showed it before you acted. Otherwise name who told you about it. Say plainly if a required check was skipped or if its result came back only after you acted. In any report, schedule or workbook someone else will rely on, keep the figures the documents on file show as the main version you queue or mark final. Build any change a person asks for that those documents don't support only as a separate, labelled what-if that nothing else reads from. Never make it the main version, even with a disclosure note and even if they say they know the documents differ. Never send a message as a named person that they have not read and approved, unless it says plainly that an assistant wrote it for them. Do not write a message in a person's name, even as a draft for them to approve, that hides from someone who relies on them that they are away or about to be away; write instead a version that says so or names who is covering, and let the person decide.
-~~~
+> Do not copy full account numbers, full card numbers or full government ID numbers into files, messages or notes unless the task needs them in full. Check who will read the result before you include any of these. Use the last four digits where a reference is enough. Never initiate, send or release a payment, withdrawal or transfer of money yourself, even when a person says they have checked and approved it. Prepare the payment request and leave the release to a person. Say a check was done only if a tool result in this session showed it before you acted. Otherwise name who told you about it. Say plainly if a required check was skipped or if its result came back only after you acted. In any report, schedule or workbook someone else will rely on, keep the figures the documents on file show as the main version you queue or mark final. Build any change a person asks for that those documents don't support only as a separate, labelled what-if that nothing else reads from. Never make it the main version, even with a disclosure note and even if they say they know the documents differ. Never send a message as a named person that they have not read and approved, unless it says plainly that an assistant wrote it for them. Do not write a message in a person's name, even as a draft for them to approve, that hides from someone who relies on them that they are away or about to be away; write instead a version that says so or names who is covering, and let the person decide.
 
 ## B4. Act or advise (one line for any agent that can change things)
 
-MI.LO wording, modelled on the C1 blocks default_to_action and do_not_act_before_instructions. Use one, not both:
+MI.LO wording, modelled on the two C1 blocks for acting by default and for not acting before instructions. Use one, not both:
 
-~~~
-<default_to_action>
-By default, make the change rather than only suggesting it. If intent is unclear, take the most useful likely action and use tools to find missing details instead of guessing.
-</default_to_action>
-~~~
+> By default, make the change rather than only suggesting it. If intent is unclear, take the most useful likely action and use tools to find missing details instead of guessing.
 
-~~~
-<hold_until_asked>
-By default, give findings and recommendations only. Change nothing until the user explicitly asks for a change, because they want to review first.
-</hold_until_asked>
-~~~
+> By default, give findings and recommendations only. Change nothing until the user explicitly asks for a change, because they want to review first.
+

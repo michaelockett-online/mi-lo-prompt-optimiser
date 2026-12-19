@@ -4,15 +4,6 @@ MI.LO designs, improves and reviews prompts for AI models, agents and repeated w
 
 ## Use in Claude
 
-Once installed, ask Claude to improve a draft prompt or create a reusable prompt from an idea. In Claude Code, invoke the skill directly with `/michaelockett-mi-lo:mi-lo-prompt-optimiser`.
-
-To install in Claude Code:
-
-```text
-claude plugin marketplace add michaelockett-online/mi-lo-prompt-optimiser
-claude plugin install michaelockett-mi-lo@mi-lo
-```
-
-For other ways to install from the public GitHub marketplace in Claude, see the [repository README](https://github.com/michaelockett-online/mi-lo-prompt-optimiser#install-in-claude).
+Once it is available, ask Claude to improve a draft prompt or create a reusable prompt from an idea. MI.LO returns a prompt you can use, with a short note of the main changes when that helps. For more involved work it can also list its assumptions and suggest checks.
 
 The prompt text and documentation are licensed under Creative Commons Attribution 4.0 International. See [LICENSE.md](LICENSE.md).
